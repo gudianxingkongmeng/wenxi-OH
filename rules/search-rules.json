@@ -1,0 +1,1522 @@
+{
+  "name": "官方规则组",
+  "version": "2026.12.10",
+  "updatedAt": "2026-12-10",
+  "rules": [
+    {
+      "key": "hunhepan",
+      "name": "混合盘",
+      "kind": "disk",
+      "baseUrl": "https://api.hunhepan.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 100,
+      "enabled": false,
+      "tags": [
+        "百度",
+        "夸克",
+        "阿里"
+      ],
+      "search": {
+        "request": {
+          "method": "POST",
+          "path": "/v1/search",
+          "headers": {
+            "content-type": "application/json",
+            "origin": "${baseUrl}"
+          },
+          "body": {
+            "type": "json",
+            "data": {
+              "q": "${keywordRaw}",
+              "page": "${page}"
+            }
+          }
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "data.list"
+        },
+        "map": {
+          "title": {
+            "path": "disk_name"
+          },
+          "detailUrl": {
+            "path": "link"
+          },
+          "pass": {
+            "path": "pass",
+            "optional": true
+          },
+          "otherInfo": {
+            "path": "files",
+            "transform": "stripTags",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "niceso",
+      "name": "奈斯搜索",
+      "kind": "disk",
+      "baseUrl": "https://www.niceso.fun",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 95,
+      "enabled": false,
+      "loginUrl": "https://www.niceso.fun/login/",
+      "tags": [
+        "综合"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search/?type=all&q=${keyword}&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".search-item"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".search-des",
+            "pick": "text",
+            "optional": true
+          }
+        },
+        "stopIf": "立即登录"
+      },
+      "detail": {
+        "request": {
+          "method": "GET",
+          "path": "${detailUrl}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "map": {
+          "url": {
+            "selector": "button[data-url]",
+            "pick": "attr",
+            "attr": "data-url",
+            "transform": "nicesoDecodeUrl",
+            "args": [
+              "${attr:id}"
+            ]
+          },
+          "pass": {
+            "selector": ".copy-pwd",
+            "pick": "attr",
+            "attr": "data-pwd",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "qianfan",
+      "name": "千帆搜索",
+      "kind": "disk",
+      "baseUrl": "https://pan.qianfan.app",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 95,
+      "enabled": false,
+      "loginUrl": "https://pan.qianfan.app/login/",
+      "tags": [
+        "百度",
+        "夸克",
+        "阿里"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search/?pan=all&q=${keyword}&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".search-item"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".search-des",
+            "pick": "text",
+            "optional": true
+          }
+        },
+        "stopIf": "立即登录"
+      },
+      "detail": {
+        "request": {
+          "method": "GET",
+          "path": "${detailUrl}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "map": {
+          "url": {
+            "selector": "div.copy-url",
+            "pick": "attr",
+            "attr": "data-url",
+            "transform": "nicesoDecodeUrl",
+            "args": [
+              "${attr:id}"
+            ]
+          },
+          "pass": {
+            "selector": ".copy-pwd",
+            "pick": "attr",
+            "attr": "data-pwd",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "pansou",
+      "name": "盘搜搜",
+      "kind": "disk",
+      "baseUrl": "https://pansou.cc",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 80,
+      "enabled": true,
+      "tags": [
+        "百度"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/s/${keyword}-${page}.html"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".resource-item"
+        },
+        "map": {
+          "title": {
+            "selector": "h3 a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "h3 a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": "div.detail-wrap",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      },
+      "detail": {
+        "executor": "native:pansouDetail"
+      }
+    },
+    {
+      "key": "laisoyixia",
+      "name": "来搜一下",
+      "kind": "disk",
+      "baseUrl": "https://www.laisoyixia.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 75,
+      "enabled": false,
+      "tags": [
+        "夸克"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/s/search?q=${keyword}&currentPage=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".result-piece"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".basic-info",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      },
+      "detail": {
+        "request": {
+          "method": "GET",
+          "path": "${detailUrl}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "map": {
+          "url": {
+            "selector": "[data-downloadurl]",
+            "pick": "attr",
+            "attr": "data-downloadurl",
+            "transform": "base64Decode"
+          }
+        }
+      }
+    },
+    {
+      "key": "upyunso",
+      "name": "UP云搜",
+      "kind": "disk",
+      "baseUrl": "https://upapi.juapp9.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 70,
+      "enabled": false,
+      "tags": [
+        "阿里"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?keyword=${keyword}&page=${page}&s_type=2"
+        },
+        "response": {
+          "type": "json",
+          "transform": "base64Decode"
+        },
+        "list": {
+          "path": "result.items"
+        },
+        "map": {
+          "title": {
+            "path": "title"
+          },
+          "detailUrl": {
+            "path": "page_url"
+          },
+          "otherInfo": {
+            "path": "path",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "yougit",
+      "name": "YouGit",
+      "kind": "disk",
+      "baseUrl": "https://yougit.net",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 70,
+      "enabled": false,
+      "tags": [
+        "蓝奏"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search/?q=${keyword}&Time_Name=None&CloudDrive_Name=None&FileType_Name=None&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".row .media-body"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": "p",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "meow",
+      "name": "Meow",
+      "kind": "disk",
+      "baseUrl": "https://meow.tg",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 65,
+      "enabled": false,
+      "tags": [
+        "??"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/api/results/query?keyword=${keyword}&page=${page}&perPage=5"
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "finalList"
+        },
+        "map": {
+          "title": {
+            "path": "source.name_zh"
+          },
+          "detailUrl": {
+            "path": "results.links"
+          },
+          "otherInfo": {
+            "path": "results.text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "xiaobaipan",
+      "name": "小白盘",
+      "kind": "disk",
+      "baseUrl": "https://www.xiaobaipan.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 60,
+      "enabled": true,
+      "tags": [
+        "夸克"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/list-${keyword}-p${page}.html"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "div.item-list"
+        },
+        "map": {
+          "title": {
+            "selector": "h4 > a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "h4 > a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".info-row",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "funletu",
+      "name": "趣盘搜",
+      "kind": "disk",
+      "baseUrl": "https://v.funletu.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 60,
+      "enabled": false,
+      "tags": [
+        "夸克"
+      ],
+      "search": {
+        "request": {
+          "method": "POST",
+          "path": "/search",
+          "headers": {
+            "content-type": "application/json",
+            "referer": "${baseUrl}"
+          },
+          "body": {
+            "type": "json",
+            "data": {
+              "style": "get",
+              "datasrc": "search",
+              "query": {
+                "searchtext": "${keywordRaw}"
+              },
+              "page": {
+                "pageSize": 10,
+                "pageIndex": "${page}"
+              },
+              "order": {
+                "prop": "id",
+                "order": "desc"
+              }
+            }
+          }
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "data"
+        },
+        "map": {
+          "title": {
+            "path": "title"
+          },
+          "detailUrl": {
+            "path": "url"
+          },
+          "otherInfo": {
+            "path": "category",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "alipansou",
+      "name": "猫狸盘搜",
+      "kind": "disk",
+      "baseUrl": "https://www.alipansou.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 55,
+      "enabled": false,
+      "tags": [
+        "阿里"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?page=${page}&k=${keyword}&s=0&t=-1"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "van-row"
+        },
+        "map": {
+          "title": {
+            "selector": "template",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": "template",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "cuppaso",
+      "name": "咔帕搜索",
+      "kind": "disk",
+      "baseUrl": "https://www.cuppaso.fun",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 55,
+      "enabled": false,
+      "tags": [
+        "阿里"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?type=all&keyword=${keyword}&searchType=0&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".row-cards > div"
+        },
+        "map": {
+          "title": {
+            "selector": ".card-title a",
+            "pick": "html",
+            "transform": "stripEm"
+          },
+          "detailUrl": {
+            "selector": ".card-title a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}/"
+          },
+          "otherInfo": {
+            "selector": ".list-group",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      },
+      "detail": {
+        "executor": "native:cuppasoDetail"
+      }
+    },
+    {
+      "key": "sousuopan",
+      "name": "搜索盘",
+      "kind": "disk",
+      "baseUrl": "https://www.sousuopan.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 50,
+      "enabled": false,
+      "tags": [
+        "夸克"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?page=${page}&category=&site=&size=0&time=0&keyword=${keyword}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "main .post"
+        },
+        "map": {
+          "title": {
+            "selector": ".post-title a",
+            "pick": "html",
+            "transform": "stripEm"
+          },
+          "detailUrl": {
+            "selector": ".post-title a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".post-meta",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "sssoou",
+      "name": "TG中文",
+      "kind": "disk",
+      "baseUrl": "https://api.sssoou.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 50,
+      "enabled": false,
+      "tags": [
+        "综合"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?q=${keyword}&page=${page}&q_type=source&page_size=10",
+          "headers": {
+            "referer": "${baseUrl}"
+          }
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "data.data"
+        },
+        "map": {
+          "title": {
+            "path": "author_title",
+            "transform": "stripTags"
+          },
+          "detailUrl": {
+            "path": "content_text",
+            "regex": "(https://[^\\s]+)"
+          },
+          "otherInfo": {
+            "path": "content_text",
+            "transform": "stripTags",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "pan131",
+      "name": "Pan131",
+      "kind": "disk",
+      "baseUrl": "https://www.pan131.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 50,
+      "enabled": false,
+      "tags": [
+        "百度"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/yun/${keyword}/?pn=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".content .nr"
+        },
+        "map": {
+          "title": {
+            "selector": "h2 a",
+            "pick": "html",
+            "transform": "stripEm"
+          },
+          "detailUrl": {
+            "selector": "h2 a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".des",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "xiongdipan",
+      "name": "兄弟盘",
+      "kind": "disk",
+      "baseUrl": "https://xiongdipan.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "默认",
+      "weight": 50,
+      "enabled": false,
+      "tags": [
+        "百度"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?page=${page}&k=${keyword}&s=0&t=-1"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "van-row"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": "div",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "hhpopen",
+      "name": "混合盘开放磁力",
+      "kind": "magnet",
+      "baseUrl": "https://hunhepan.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 120,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "POST",
+          "path": "/open/search/magnet",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "type": "json",
+            "data": {
+              "q": "${keywordRaw}",
+              "page": "${page}",
+              "size": 15
+            }
+          }
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "data.list"
+        },
+        "map": {
+          "title": {
+            "path": "name",
+            "transform": "stripTags"
+          },
+          "detailUrl": {
+            "path": "info_hash",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "path": "discovered_at",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "btsow",
+      "name": "btsow",
+      "kind": "magnet",
+      "baseUrl": "https://btsow.skin",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 100,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search/${keyword}/page/${page}",
+          "headers": {
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          }
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".data-list > div.row"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "title"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "regex": "/hash/([a-zA-Z0-9]+)",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": "div",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "miobt",
+      "name": "miobt[kx]",
+      "kind": "magnet",
+      "baseUrl": "http://www.miobt.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 90,
+      "enabled": false,
+      "tags": [
+        "磁力",
+        "番剧"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search.php?keyword=${keyword}&page=${page}",
+          "headers": {
+            "referer": "${baseUrl}",
+            "user-agent": "Mozilla/5.0 (Linux; Android 10; Redmi K30 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Mobile Safari/537.36"
+          },
+          "allowHttp": true
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".name"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "regex": "([a-z0-9]{40})",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": "a",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "0cili",
+      "name": "无极磁链",
+      "kind": "magnet",
+      "baseUrl": "https://0cili.org",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 85,
+      "enabled": true,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?q=${keyword}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "tbody > tr"
+        },
+        "map": {
+          "title": {
+            "selector": "td > a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "td > a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": "td > a",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "sofan",
+      "name": "搜番",
+      "kind": "magnet",
+      "baseUrl": "https://cdn.sofan.one:65533",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 85,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/s?word=${keyword}&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "ul.list-unstyled[id]"
+        },
+        "map": {
+          "title": {
+            "selector": ".result-resource-title",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "pick": "attr",
+            "attr": "id",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": ".result-resource-meta-info",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "cilido",
+      "name": "磁力多",
+      "kind": "magnet",
+      "baseUrl": "https://doc2.htmcdn.com:39988",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 80,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?word=${keyword}&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "div.ssbox"
+        },
+        "map": {
+          "title": {
+            "selector": ".title a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a[href^=\"magnet:\"]",
+            "pick": "attr",
+            "attr": "href"
+          },
+          "otherInfo": {
+            "selector": ".sbar",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "htmcdn",
+      "name": "磁力多",
+      "kind": "magnet",
+      "baseUrl": "https://doc.htmcdn.com:39988",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 70,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search-${keyword}-rel-${page}.html?sort=rel"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".tbox"
+        },
+        "map": {
+          "title": {
+            "selector": "h3 > a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "h3 > a",
+            "pick": "attr",
+            "attr": "href",
+            "regex": "([a-z0-9]{40})",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": "h3 > a",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "zhongziso888",
+      "name": "zhongziso888[kx]",
+      "kind": "magnet",
+      "baseUrl": "https://m.zhongziso888.xyz",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 70,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/list_ctime/${keyword}/${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".list-group"
+        },
+        "map": {
+          "title": {
+            "selector": "li > a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "li > a",
+            "pick": "attr",
+            "attr": "href",
+            "regex": "([a-z0-9]{40})",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": "li:nth-child(2)",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "btlm",
+      "name": "BT联盟",
+      "kind": "magnet",
+      "baseUrl": "https://cdn.btlm.top:65533",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 65,
+      "enabled": true,
+      "tags": [
+        "??"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/s?word=${keyword}&page=${page}",
+          "headers": {
+            "referer": "${baseUrl}"
+          }
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "ul.list-unstyled"
+        },
+        "map": {
+          "title": {
+            "selector": "a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "pick": "attr",
+            "attr": "id",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": ".result-resource-meta-info",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "yhg321",
+      "name": "雨花阁",
+      "kind": "magnet",
+      "baseUrl": "https://www.yhg321.online",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 60,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search/${keyword}-${page}.html"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "div.search-item"
+        },
+        "map": {
+          "title": {
+            "selector": "h3 > a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "h3 > a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": "div.item-list",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "cll21",
+      "name": "磁力链",
+      "kind": "magnet",
+      "baseUrl": "https://www.cll21.top",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 60,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/main-search-kw-${keyword}-${page}.html",
+          "headers": {
+            "referer": "${baseUrl}"
+          }
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".search-item"
+        },
+        "map": {
+          "title": {
+            "selector": "h3",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "a",
+            "pick": "attr",
+            "attr": "href",
+            "regex": "([A-Z0-9]{40})",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": ".item-bar",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "wx8871",
+      "name": "wx8871",
+      "kind": "magnet",
+      "baseUrl": "http://wx8871.site",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 55,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?sort=rele&word=${keyword}&page=${page}",
+          "allowHttp": true
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": ".list-group-item"
+        },
+        "map": {
+          "title": {
+            "selector": ".title a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": ".title a",
+            "pick": "attr",
+            "attr": "href",
+            "prefix": "${baseUrl}"
+          },
+          "otherInfo": {
+            "selector": ".foo",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "bitsearch",
+      "name": "bitsearch[kx]",
+      "kind": "magnet",
+      "baseUrl": "https://bitsearch.to",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 55,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/search?q=${keyword}&page=${page}"
+        },
+        "response": {
+          "type": "html"
+        },
+        "list": {
+          "selector": "li.card"
+        },
+        "map": {
+          "title": {
+            "selector": "h5 > a",
+            "pick": "text"
+          },
+          "detailUrl": {
+            "selector": "div.links > a",
+            "pick": "attr",
+            "attr": "href",
+            "regex": "torrent/([a-z0-9]+)",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "selector": "h5 > a",
+            "pick": "text",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "givemetips",
+      "name": "磁链口袋",
+      "kind": "magnet",
+      "baseUrl": "https://www.givemetips.com",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 55,
+      "enabled": false,
+      "tags": [
+        "??"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/api/es/searchv2?order=0&page=${page}&size=10&content=${keywordRaw}"
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "data.hashInfos"
+        },
+        "map": {
+          "title": {
+            "path": "name"
+          },
+          "detailUrl": {
+            "path": "infohash",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "path": "name",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "clhzcn",
+      "name": "clhzcn[kx]",
+      "kind": "magnet",
+      "baseUrl": "https://clhzcn.cilizhizhu.club",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 50,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "GET",
+          "path": "/request/?request_type=esearch_v11&search_type=full&keywords=${keywordRaw}&device_id=551789d5-d387-058f-9193-f784a1908999&page=${page}"
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "videos"
+        },
+        "map": {
+          "title": {
+            "path": "highlight",
+            "transform": "stripTags"
+          },
+          "detailUrl": {
+            "path": "moc",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "path": "filename",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "key": "cilidada",
+      "name": "cilidada",
+      "kind": "magnet",
+      "baseUrl": "https://www.cilidada.xyz",
+      "version": "1.0.0",
+      "author": "pansou",
+      "category": "磁力",
+      "weight": 50,
+      "enabled": false,
+      "tags": [
+        "磁力"
+      ],
+      "search": {
+        "request": {
+          "method": "POST",
+          "path": "/web-api/cloud/search/list",
+          "headers": {
+            "content-type": "application/json",
+            "referer": "${baseUrl}"
+          },
+          "body": {
+            "type": "json",
+            "data": {
+              "pageNum": "${page}",
+              "pageSize": 12,
+              "keyword": "${keywordRaw}",
+              "order": "all",
+              "date": 0,
+              "sort": ""
+            }
+          }
+        },
+        "response": {
+          "type": "json"
+        },
+        "list": {
+          "path": "rows"
+        },
+        "map": {
+          "title": {
+            "path": "name",
+            "transform": "stripTags"
+          },
+          "detailUrl": {
+            "path": "infoHash",
+            "prefix": "magnet:?xt=urn:btih:"
+          },
+          "otherInfo": {
+            "path": "lastSeen",
+            "optional": true
+          }
+        }
+      }
+    }
+  ]
+}
