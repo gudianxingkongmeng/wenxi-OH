@@ -93,6 +93,7 @@ App 启动/用户点「刷新」时拉取；拉取失败继续用本机缓存。
 | `list` | object | 否 | HTML 用 `selector`；JSON 用 `path`。缺省时 HTML 把整页当一个条目 |
 | `map` | object | 是 | 字段映射，见 §5 |
 | `timeout` | number | 否 | 单源超时（秒，5–30）。默认 10 秒；聚合类接口可写 20–25 |
+| `retryOnEmpty` | boolean | 否 | 结果为 0 条时等 0.9 秒再重试一次。聚合类接口冷缓存容易先返回空，建议开启 |
 | `itemTransform` | string | 否 | 目前只支持 `magnetHash`：把链接/otherInfo 里的 40 位 hash 转成 `magnet:?xt=urn:btih:<hash>` |
 | `stopIf` | string | 否 | 响应体包含该文字时视为失败（如「请登录」），放弃该源 |
 
@@ -331,6 +332,7 @@ node tools/check-search-rules.mjs --file rules/search-rules.json --keyword 电�
     },
     "response": { "type": "json" },
     "timeout": 20,
+    "retryOnEmpty": true,
     "list": { "path": "data.merged_by_type.magnet" },
     "map": {
       "title": { "path": "note", "transform": "stripTags" },
