@@ -315,9 +315,9 @@ node tools/check-search-rules.mjs --file rules/search-rules.json --keyword 电�
   "weight": 200,
   "tags": ["磁力", "聚合"],
   "search": {
-    "request": { "method": "GET", "path": "/api/search?kw=${keyword}" },
+    "request": { "method": "GET", "path": "/api/search?kw=${keyword}&cloud_types=magnet" },
     "response": { "type": "json" },
-    "timeout": 25,
+    "timeout": 20,
     "list": { "path": "data.merged_by_type.magnet" },
     "map": {
       "title": { "path": "note", "transform": "stripTags" },
