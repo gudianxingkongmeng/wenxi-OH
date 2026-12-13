@@ -802,7 +802,7 @@
       "name": "PanSou 磁力聚合",
       "kind": "magnet",
       "baseUrl": "https://so.252035.xyz",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "asterlink",
       "category": "磁力",
       "weight": 200,
@@ -813,12 +813,31 @@
       ],
       "search": {
         "request": {
-          "method": "GET",
-          "path": "/api/search?kw=${keyword}&cloud_types=magnet"
+          "method": "POST",
+          "path": "/api/search",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body": {
+            "type": "json",
+            "data": {
+              "kw": "${keywordRaw}",
+              "cloud_types": [
+                "magnet"
+              ],
+              "plugins": [
+                "clxiong",
+                "qupansou",
+                "pansearch"
+              ],
+              "res": "merge"
+            }
+          }
         },
         "response": {
           "type": "json"
         },
+        "timeout": 20,
         "list": {
           "path": "data.merged_by_type.magnet"
         },
@@ -834,8 +853,7 @@
             "path": "datetime",
             "optional": true
           }
-        },
-        "timeout": 20
+        }
       }
     },
     {
