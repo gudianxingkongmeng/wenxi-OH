@@ -853,7 +853,8 @@
             "path": "datetime",
             "optional": true
           }
-        }
+        },
+        "retryOnEmpty": true
       }
     },
     {
