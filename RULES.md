@@ -127,7 +127,7 @@ App 启动/用户点「刷新」时拉取；拉取失败继续用本机缓存。
 | `path` | string | 是 | 以 `/` 开头时拼到 `baseUrl`；写完整 `https://...` 则直接用 |
 | `headers` | object | 否 | 自定义请求头，值支持模板变量。引擎默认补 UA / Accept / Accept-Language |
 | `body.type` | string | 否 | `json`（默认）/ `form` / `raw` |
-| `body.data` | object | 否 | `json` 时序列化为 JSON；`form` 时拼成 `a=b&c=d`（值会 URL 编码） |
+| `body.data` | object | 否 | `json` 时序列化为 JSON；`form` 时拼成 `a=b&c=d`（值会 URL 编码）。值支持字符串 / 数字 / 布尔 / 数组 / 对象 |
 | `body.raw` | string | 否 | 原始请求体，支持模板变量 |
 | `allowHttp` | boolean | 否 | 规则需要 `http://` 时写 true（App 默认允许，保留字段兼容） |
 
@@ -315,7 +315,20 @@ node tools/check-search-rules.mjs --file rules/search-rules.json --keyword 电�
   "weight": 200,
   "tags": ["磁力", "聚合"],
   "search": {
-    "request": { "method": "GET", "path": "/api/search?kw=${keyword}&cloud_types=magnet" },
+    "request": {
+      "method": "POST",
+      "path": "/api/search",
+      "headers": { "content-type": "application/json" },
+      "body": {
+        "type": "json",
+        "data": {
+          "kw": "${keywordRaw}",
+          "cloud_types": ["magnet"],
+          "plugins": ["clxiong", "qupansou", "pansearch"],
+          "res": "merge"
+        }
+      }
+    },
     "response": { "type": "json" },
     "timeout": 20,
     "list": { "path": "data.merged_by_type.magnet" },
